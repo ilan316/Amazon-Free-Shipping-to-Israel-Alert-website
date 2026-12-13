@@ -424,10 +424,22 @@ def build_report(cur, diff, perf, counts, first_run, indexnow_sent):
             continue
         delta = row["position"] - prev["position"]  # positive = worse
         if abs(delta) >= 3:
-            movers.append((k[0], prev["position"], row["position"], row["impressions"]))
+            movers.append((k[0], prev["position"], row["position"],
+                           row["impressions"], prev["impressions"]))
     movers.sort(key=lambda m: m[2] - m[1])
-    section("תזוזות מיקום בשאילתות", movers,
-            lambda m: f"{m[0]} — {m[1]:.1f} → {m[2]:.1f} ({m[3]} חשיפות)")
+
+    # A worse average position alongside a sharp jump in impressions usually
+    # means the site started showing for extra, deeper searches (seasonal
+    # demand, a new query variant), not that it lost ground on the old ones.
+    # Flag it so the reader drills down before treating it as a drop.
+    def mover_line(m):
+        q, p_prev, p_cur, imp_cur, imp_prev = m
+        line = f"{q} — {p_prev:.1f} → {p_cur:.1f} ({imp_cur} חשיפות)"
+        if p_cur > p_prev and imp_cur >= 1.5 * imp_prev:
+            line += f" — ↔ הרחבת טווח (חשיפות {imp_prev}→{imp_cur}), כנראה לא ירידה"
+        return line
+
+    section("תזוזות מיקום בשאילתות", movers, mover_line)
 
     if indexnow_sent:
         L += [f"## נשלחו ל-IndexNow ({len(indexnow_sent)})", ""]
