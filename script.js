@@ -233,11 +233,12 @@ if ("IntersectionObserver" in window && priceCards.length > 0) {
         const card = entry.target;
         productViewObserver.unobserve(card);
 
+        const body = card.querySelector(".price-card-body[data-asin]");
         const amazonLink = card.querySelector(".btn-amazon");
         const asinMatch = amazonLink && amazonLink.href.match(/\/dp\/([A-Z0-9]{10})/);
-        if (!asinMatch) return;
+        const asin = (body && body.dataset.asin) || (asinMatch && asinMatch[1]);
+        if (!asin) return;
 
-        const asin = asinMatch[1];
         if (seenAsins.includes(asin)) return;
         seenAsins.push(asin);
         sessionStorage.setItem("viewedProductAsins", JSON.stringify(seenAsins));
@@ -262,6 +263,105 @@ if ("IntersectionObserver" in window && priceCards.length > 0) {
 
   priceCards.forEach((card) => productViewObserver.observe(card));
 }
+
+/* ===========================
+   PRICES HUB: TABS + SEARCH + CATEGORY CHIPS (prices.html)
+   Without JS both panels render in sequence; this only enhances.
+   =========================== */
+
+(function initPricesHub() {
+  const tools = document.querySelector("[data-hub-tools]");
+  if (!tools) return;
+  const panels = Array.from(document.querySelectorAll(".hub-panel[data-tab]"));
+  const tabs = Array.from(tools.querySelectorAll(".hub-tab[data-tab]"));
+  const chips = Array.from(document.querySelectorAll(".hub-nav a[data-cat]"));
+  const search = document.getElementById("hub-search");
+  const countEl = tools.querySelector(".hub-count");
+  if (!panels.length || !tabs.length) return;
+
+  document.documentElement.classList.add("js-hub");
+  tools.hidden = false;
+
+  const state = { tab: "il", cat: "", q: "" };
+  const norm = (t) => (t || "").toLowerCase().replace(/\s+/g, " ").trim();
+  panels.forEach((p) =>
+    p.querySelectorAll(".price-card").forEach((c) => {
+      const t = c.querySelector(".price-card-title");
+      c.dataset.search = norm(t ? t.textContent : "");
+    })
+  );
+
+  function render() {
+    let shown = 0;
+    const perCat = {};
+    panels.forEach((panel) => {
+      const active = panel.dataset.tab === state.tab;
+      panel.hidden = !active;
+      if (!active) return;
+      panel.querySelectorAll(".hub-section").forEach((sec) => {
+        let n = 0;
+        const catOk = !state.cat || sec.dataset.cat === state.cat;
+        sec.querySelectorAll(".price-card").forEach((card) => {
+          const qOk = !state.q || card.dataset.search.includes(state.q);
+          if (qOk) perCat[sec.dataset.cat] = (perCat[sec.dataset.cat] || 0) + 1;
+          const vis = catOk && qOk;
+          card.hidden = !vis;
+          if (vis) n++;
+        });
+        sec.hidden = n === 0;
+        shown += n;
+      });
+      const empty = panel.querySelector(".hub-empty");
+      if (empty) empty.hidden = shown > 0;
+    });
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === state.tab)));
+    chips.forEach((a) => {
+      const n = perCat[a.dataset.cat] || 0;
+      const span = a.querySelector("span");
+      if (span) span.textContent = n;
+      a.hidden = n === 0 && a.dataset.cat !== state.cat;
+      a.classList.toggle("is-active", a.dataset.cat === state.cat);
+      a.setAttribute("aria-pressed", String(a.dataset.cat === state.cat));
+    });
+    if (countEl) countEl.textContent = shown === 1 ? "מוצג דגם אחד" : "מוצגים " + shown + " דגמים";
+  }
+
+  tabs.forEach((t) =>
+    t.addEventListener("click", () => {
+      state.tab = t.dataset.tab;
+      state.cat = "";
+      render();
+    })
+  );
+  chips.forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.cat = state.cat === a.dataset.cat ? "" : a.dataset.cat;
+      render();
+    })
+  );
+  if (search) {
+    search.addEventListener("input", () => {
+      state.q = norm(search.value);
+      render();
+    });
+  }
+
+  function fromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return false;
+    const target = document.getElementById(id);
+    const panel = target && target.closest(".hub-panel[data-tab]");
+    if (!panel) return false;
+    state.tab = panel.dataset.tab;
+    state.cat = target.dataset.cat || "";
+    render();
+    target.scrollIntoView();
+    return true;
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (!fromHash()) render();
+})();
 
 /* ===========================
    SHARE BUTTON + UTM TRACKING (blog posts)

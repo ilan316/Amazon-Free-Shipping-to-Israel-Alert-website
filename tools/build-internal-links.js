@@ -613,59 +613,178 @@ function extractCards(html) {
 
     const text = html.slice(start, end);
     const slug = (text.match(/href="blog\/([^"]+)\.html"/) || [, ''])[1];
-    cards.push({ slug, text });
+    cards.push(parseCard(slug, text));
     re.lastIndex = end;
   }
   return cards;
 }
 
+// ---- כרטיס קומפקטי ----
+// הקטלוג עונה "איפה כדאי לקנות את הדגם הזה?". המחירים, המקור, התאריך, האחריות וקישור
+// השותפים חיים רק בסקירה המלאה — כדי לעדכן השוואה במקום אחד. כאן: תמונה, שם, שורת מסקנה
+// וכפתור לסקירה.
+// תאימות ל-backend (blog_utils.py): strip_price_cards דורש פתיח מדויק `<div class="price-card">`
+// בהזחה של 6 רווחים, הערה בשורה שמעליו וסגירה ב-`\n      </div>`. לכן ה-data-* יושבים על
+// .price-card-body ולא על הכרטיס עצמו. כרטיס בפורמט הישן (עם טבלה) שה-backend מוסיף
+// מומר כאן בריצה הבאה.
+
+const VERDICT_TEXT = {
+  amazon: 'בבדיקה האחרונה: זול יותר באמזון',
+  israel: 'בבדיקה האחרונה: זול יותר בארץ',
+  similar: 'בבדיקה האחרונה: מחיר דומה באמזון ובארץ',
+  // לא "בלעדי לאמזון" — רק שלא מצאנו מוכר ישראלי
+  none: 'לא מצאנו מוכר בארץ בבדיקה שלנו',
+};
+
+function shekels(cell) {
+  const m = String(cell).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : NaN;
+}
+
+function parseCard(slug, text) {
+  const pick = (re) => (text.match(re) || [, ''])[1];
+  const title = unesc(
+    pick(/<h[23] class="price-card-title">([\s\S]*?)<\/h[23]>/).replace(/<[^>]+>/g, '').trim()
+  );
+  const img = unesc(pick(/<img src="([^"]+)"/));
+  const body = text.match(/<div class="price-card-body"([^>]*)>/);
+  const attrs = body ? body[1] : '';
+  let asin = (attrs.match(/data-asin="([^"]*)"/) || [, ''])[1];
+  let verdict = (attrs.match(/data-verdict="([^"]*)"/) || [, ''])[1];
+
+  if (!asin) asin = pick(/amazon\.com\/dp\/([A-Z0-9]{10})/);
+  if (!verdict) {
+    if (/בישראל \(הזול ביותר\)/.test(text)) {
+      const il = shekels(pick(/בישראל \(הזול ביותר\)<\/td><td>([^<]*)</));
+      const amz = shekels(pick(/<tr class="amazon-row"><td>אמזון[^<]*<\/td><td>([^<]*)</));
+      if (isNaN(il) || isNaN(amz)) verdict = 'similar';
+      else if (Math.abs(il - amz) <= Math.max(il, amz) * 0.03) verdict = 'similar';
+      else verdict = amz < il ? 'amazon' : 'israel';
+    } else {
+      verdict = 'none';
+    }
+  }
+  if (!VERDICT_TEXT[verdict]) throw new Error(`prices.html: verdict לא מוכר "${verdict}" ב-${slug}`);
+  return { slug, title, img, asin, verdict, market: verdict === 'none' ? 'none' : 'il' };
+}
+
+function renderCard(c) {
+  const href = `blog/${c.slug}.html`;
+  return [
+    `      <!-- ${c.title.replace(/--/g, '—')} -->`,
+    `      <div class="price-card">`,
+    `        <div class="price-card-img">`,
+    `          <a href="${href}">`,
+    `            <img src="${esc(c.img)}" alt="${esc(c.title)}" width="110" height="110" loading="lazy" />`,
+    `          </a>`,
+    `        </div>`,
+    `        <div class="price-card-body" data-asin="${esc(c.asin)}" data-market="${c.market}" data-verdict="${c.verdict}">`,
+    `          <h3 class="price-card-title">${esc(c.title)}</h3>`,
+    `          <p class="price-card-verdict v-${c.verdict === 'none' ? 'none' : c.verdict === 'israel' ? 'israel' : 'amazon'}">${VERDICT_TEXT[c.verdict]}</p>`,
+    `          <div class="price-card-footer">`,
+    `            <a href="${href}" class="btn-review">לסקירה ולהשוואה ←</a>`,
+    `          </div>`,
+    `        </div>`,
+    `      </div>`,
+  ].join('\n');
+}
+
+const TABS = [
+  {
+    id: 'il',
+    label: 'אמזון מול ישראל',
+    desc: 'דגמים שמצאנו גם בחנות בארץ. בכל סקירה: המחיר בשני המקומות, מקור המחיר, תאריך הבדיקה, משלוח, מסים ואחריות.',
+  },
+  {
+    id: 'none',
+    label: 'לא מצאנו בארץ',
+    desc: 'דגמים שלא מצאנו אצל מוכר ישראלי בבדיקה שלנו. זה לא אומר שהם בלעדיים לאמזון.',
+  },
+];
+
 function buildHub(cards, posts) {
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
-  const groups = new Map(BUCKETS.map((b) => [b.id, []]));
   const orphanCards = [];
+  // tab → bucket → cards
+  const grid = new Map(TABS.map((t) => [t.id, new Map(BUCKETS.map((b) => [b.id, []]))]));
 
   for (const card of cards) {
     const post = bySlug.get(card.slug);
-    if (!post) {
-      orphanCards.push(card.slug);
-      groups.get('misc').push(card);
-      continue;
-    }
-    groups.get(post.bucket).push(card);
+    if (!post) orphanCards.push(card.slug);
+    const bucket = post ? post.bucket : 'misc';
+    grid.get(card.market).get(bucket).push(card);
   }
 
-  const active = BUCKETS.filter((b) => groups.get(b.id).length > 0);
+  // העוגן #cat-x (מהפירורים בסקירות) מוצמד לסקשן הראשון של הקטגוריה — בלשונית ההשוואה
+  // אם יש בה מהקטגוריה, אחרת בלשונית השנייה. בלי JS הוא קופץ לשם; עם JS הוא מסנן לקטגוריה.
+  const anchorOwner = new Map();
+  for (const t of TABS)
+    for (const b of BUCKETS)
+      if (grid.get(t.id).get(b.id).length && !anchorOwner.has(b.id)) anchorOwner.set(b.id, t.id);
+
+  const total = (bid) => TABS.reduce((n, t) => n + grid.get(t.id).get(bid).length, 0);
+  const activeAll = BUCKETS.filter((b) => total(b.id) > 0);
+
+  const tools = [
+    `    <div class="hub-tools" data-hub-tools hidden>`,
+    `      <div class="hub-tabs" role="tablist" aria-label="סוג ההשוואה">`,
+    ...TABS.map(
+      (t, i) =>
+        `        <button type="button" class="hub-tab" role="tab" id="hub-tab-${t.id}" aria-controls="tab-${t.id}" aria-selected="${i === 0}" data-tab="${t.id}">${esc(t.label)} <span>${[...grid.get(t.id).values()].reduce((n, a) => n + a.length, 0)}</span></button>`
+    ),
+    `      </div>`,
+    `      <input type="search" id="hub-search" class="hub-search" aria-label="חיפוש לפי שם הדגם" placeholder="חיפוש לפי שם הדגם…" autocomplete="off" />`,
+    `      <p class="hub-count" aria-live="polite"></p>`,
+    `    </div>`,
+  ].join('\n');
 
   const nav = [
     `    <nav class="hub-nav" aria-label="קטגוריות סקירות">`,
-    ...active.map(
+    ...activeAll.map(
       (b) =>
-        `      <a href="#cat-${b.id}">${b.emoji} ${esc(b.label)} <span>${groups.get(b.id).length}</span></a>`
+        `      <a href="#cat-${b.id}" data-cat="${b.id}">${b.emoji} ${esc(b.label)} <span>${total(b.id)}</span></a>`
     ),
     `    </nav>`,
   ].join('\n');
 
-  const sections = active
-    .map((b) =>
-      [
-        ``,
-        `    <section class="hub-section" id="cat-${b.id}">`,
-        `      <h2 class="hub-section-title">${b.emoji} ${esc(b.label)}</h2>`,
-        `      <div class="prices-grid">`,
-        ``,
-        groups.get(b.id).map((c) => c.text).join('\n\n'),
-        ``,
-        `      </div>`,
-        `    </section>`,
-      ].join('\n')
-    )
-    .join('\n');
+  const ordered = [];
+  const panels = TABS.map((t) => {
+    const active = BUCKETS.filter((b) => grid.get(t.id).get(b.id).length > 0);
+    const count = active.reduce((n, b) => n + grid.get(t.id).get(b.id).length, 0);
+    const sections = active
+      .map((b) => {
+        const list = grid.get(t.id).get(b.id);
+        ordered.push(...list);
+        const id = anchorOwner.get(b.id) === t.id ? `cat-${b.id}` : `cat-${b.id}-${t.id}`;
+        return [
+          ``,
+          `    <section class="hub-section" id="${id}" data-cat="${b.id}">`,
+          `      <h3 class="hub-section-title">${b.emoji} ${esc(b.label)}</h3>`,
+          `      <div class="prices-grid">`,
+          ``,
+          list.map(renderCard).join('\n\n'),
+          ``,
+          `      </div>`,
+          `    </section>`,
+        ].join('\n');
+      })
+      .join('\n');
+    return [
+      ``,
+      `    <div class="hub-panel" id="tab-${t.id}" role="tabpanel" aria-labelledby="hub-tab-${t.id}" data-tab="${t.id}">`,
+      `    <h2 class="hub-panel-title">${esc(t.label)} <span>(${count})</span></h2>`,
+      `    <p class="hub-panel-desc">${esc(t.desc)}</p>`,
+      sections,
+      ``,
+      `    <p class="hub-empty" hidden>לא נמצאו דגמים שמתאימים לחיפוש בלשונית הזאת.</p>`,
+      `    </div>`,
+    ].join('\n');
+  }).join('\n');
 
   return {
-    html: [HUB_START, nav, sections, HUB_END].join('\n'),
-    groups,
+    html: [HUB_START, tools, nav, panels, HUB_END].join('\n'),
+    ordered,
     orphanCards,
-    active,
   };
 }
 
@@ -750,6 +869,39 @@ const HUB_CSS = `
     .hub-section .prices-grid { margin-bottom: 40px; }
 `;
 
+const HUB_TABS_CSS = `
+    /* --- HUB TABS (נבנה ע"י tools/build-internal-links.js) --- */
+    .hub-tools { max-width: 1020px; margin: 0 auto 18px; padding: 0 16px; }
+    .hub-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .hub-tab {
+      font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+      background: #fff; color: #172033;
+      border: 1.5px solid rgba(23,32,51,.15); border-radius: 999px; padding: 9px 18px;
+    }
+    .hub-tab[aria-selected="true"] { background: #172033; color: #fff; border-color: #172033; }
+    .hub-search {
+      display: block; width: 100%; max-width: 420px; margin: 0 auto 8px;
+      font: inherit; font-size: 1rem; padding: 10px 14px;
+      border: 1.5px solid rgba(23,32,51,.15); border-radius: 10px; background: #fff;
+    }
+    .hub-count { text-align: center; color: #4d5a70; font-size: .85rem; margin: 0; }
+    .hub-panel-title {
+      font-family: Rubik, sans-serif; font-size: 1.5rem; font-weight: 800; color: #172033;
+      max-width: 1020px; margin: 8px auto 6px; padding: 0 16px; text-align: center;
+    }
+    .hub-panel-desc { max-width: 680px; margin: 0 auto 20px; padding: 0 16px; text-align: center; color: #4d5a70; font-size: .92rem; }
+    .js-hub .hub-panel-title { display: none; }
+    .hub-nav a.is-active { border-color: #172033; background: #172033; color: #fff; }
+    .hub-nav a.is-active span { background: rgba(255,255,255,.2); color: #fff; }
+    .hub-empty { text-align: center; color: #4d5a70; margin: 10px auto 40px; }
+    .price-card-verdict { font-size: .9rem; font-weight: 600; color: #172033; margin: 6px 0 12px; line-height: 1.5; }
+    .price-card-verdict.v-amazon::before { content: "🛒 "; }
+    .price-card-verdict.v-israel::before { content: "🇮🇱 "; }
+    .price-card-verdict.v-none { color: #4d5a70; font-weight: 500; }
+    .hub-tools[hidden], .hub-panel[hidden], .hub-section[hidden], .price-card[hidden], .hub-nav a[hidden], .hub-empty[hidden] { display: none !important; }
+    h3.price-card-title { font-size: 1rem; }
+`;
+
 function rewritePrices(posts) {
   const original = readFile(PRICES);
   let html = original;
@@ -789,7 +941,7 @@ function rewritePrices(posts) {
 
   // סכמה: WebPage → CollectionPage + ItemList (ומתעדכן בכל ריצה).
   // הסדר נלקח מהכרטיסים אחרי הקיבוץ, כדי שהוא יתאים לסדר בעמוד כבר בריצה הראשונה.
-  const orderedCards = hub.active.flatMap((b) => hub.groups.get(b.id));
+  const orderedCards = hub.ordered;
   const schema = buildCollectionSchema(orderedCards, posts);
   html = html.replace(
     /[ \t]*<script type="application\/ld\+json">\s*\n\s*\{\s*\n\s*"@context"[\s\S]*?<\/script>/,
@@ -800,6 +952,10 @@ function rewritePrices(posts) {
   if (!html.includes('.hub-nav {')) {
     html = html.replace(/\n(\s*)\.prices-grid \{/, HUB_CSS + '\n$1.prices-grid {');
   }
+  // CSS הלשוניות — בלוק נפרד, מוחלף כולו בכל ריצה (כך ששינוי כאן מגיע לעמוד)
+  const tabsCssRe = /\r?\n    \/\* --- HUB TABS [\s\S]*?h3\.price-card-title \{[^}]*\}\r?\n/;
+  if (tabsCssRe.test(html)) html = html.replace(tabsCssRe, () => HUB_TABS_CSS);
+  else html = html.replace(/\n(\s*)\.prices-grid \{/, HUB_TABS_CSS + '\n$1.prices-grid {');
 
   return { html, hub, cards };
 }
