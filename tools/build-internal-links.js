@@ -683,6 +683,10 @@ function renderCard(c) {
     `          <p class="price-card-verdict v-${c.verdict === 'none' ? 'none' : c.verdict === 'israel' ? 'israel' : 'amazon'}">${VERDICT_TEXT[c.verdict]}</p>`,
     `          <div class="price-card-footer">`,
     `            <a href="${href}" class="btn-review">לסקירה ולהשוואה ←</a>`,
+    // כפתור שותפים בלי מחיר (לא מתיישן). מושמט כשהמסקנה "זול יותר בארץ".
+    ...(c.asin && c.verdict !== 'israel'
+      ? [`            <a href="https://www.amazon.com/dp/${esc(c.asin)}?tag=amzfreeil-pr-20" target="_blank" rel="noopener sponsored nofollow" class="btn-amazon">לאמזון ←</a>`]
+      : []),
     `          </div>`,
     `        </div>`,
     `      </div>`,
