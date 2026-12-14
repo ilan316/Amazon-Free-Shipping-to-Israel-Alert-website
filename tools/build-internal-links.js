@@ -996,7 +996,83 @@ function updateBlogBadge(changed) {
 
 // -------------------------------------------------------------------- main
 
+// ------------------------------------------------------ dead review links
+
+/**
+ * מנקה אזכורים של סקירות שנמחקו (בדיקת קטלוג מוחקת blog/{slug}.html דרך
+ * ה-API של GitHub, וה-push הזה מריץ את ה-Action הזה מיד). רץ לפני
+ * scanPosts כדי שהשלבים הבאים יקראו את התוכן המנוקה.
+ *   1. כרטיס <a class="blog-index-card"> לסקירה חסרה — נמחק כולו.
+ *   2. <li> שמכיל קישור לסקירה חסרה — נמחק כולו (זו שורת מוצר).
+ *   3. כל קישור אחר לסקירה חסרה — הקישור מוסר, הטקסט נשאר.
+ *   4. מה שהתרוקן אחרי זה: grid ריק (+ פסקת "דוגמאות מהסקירות" שלפניו),
+ *      <ul> ריק, ו-section.blog-takeaway שנשאר בלי רשימה — נמחקים.
+ * כל הסרה נכנסת ל-warnings → מייל לאדמין, כדי לכתוב מחדש את הטקסט.
+ * prices.html מטופל ב-rewritePrices (orphanCards) ולא כאן.
+ */
+function pruneDeadReviewLinks(changed) {
+  const files = [
+    ...fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.html')).map((f) => path.join(BLOG_DIR, f)),
+    ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).map((f) => path.join(ROOT, f)),
+  ].filter((p) => p !== PRICES);
+
+  const isDead = (file, href) => {
+    let h = href.replace(/^https?:\/\/(www\.)?amzfreeil\.com\//, '/').split(/[?#]/)[0];
+    if (!h.endsWith('.html') || /^[a-z]+:/i.test(h)) return false;
+    const abs = h.startsWith('/') ? path.join(ROOT, h) : path.resolve(path.dirname(file), h);
+    if (path.dirname(abs) !== BLOG_DIR) return false;
+    return !fs.existsSync(abs);
+  };
+  const slugOf = (href) => href.split(/[?#]/)[0].replace(/^.*\//, '').replace(/\.html$/, '');
+
+  for (const file of files) {
+    const orig = readFile(file);
+    let html = orig;
+    const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+    const removed = [];
+
+    // 1. כרטיסים
+    html = html.replace(
+      /[ \t]*<a\b[^>]*class="blog-index-card"[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>[ \t]*\r?\n?/g,
+      (m, href) => (isDead(file, href) ? (removed.push(slugOf(href)), '') : m)
+    );
+    // 2. שורות רשימה
+    html = html.replace(/[ \t]*<li\b[^>]*>(?:(?!<\/?li\b)[\s\S])*?<\/li>[ \t]*\r?\n?/g, (m) => {
+      const dead = [...m.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((x) => x[1]).filter((h) => isDead(file, h));
+      if (!dead.length) return m;
+      dead.forEach((h) => removed.push(slugOf(h)));
+      return '';
+    });
+    // 3. קישורים בתוך טקסט
+    html = html.replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, href, inner) =>
+      isDead(file, href) ? (removed.push(slugOf(href)), inner) : m
+    );
+
+    if (!removed.length) continue;
+
+    // 4. מבנים שהתרוקנו
+    for (let i = 0; i < 3; i++) {
+      html = html
+        .replace(
+          /([ \t]*<p>\s*<strong>[^<]*דוגמאות מהסקירות[^<]*<\/strong>\s*<\/p>[ \t]*\r?\n)?[ \t]*<div class="blog-index-grid"[^>]*>\s*<\/div>[ \t]*\r?\n?/g,
+          ''
+        )
+        .replace(/[ \t]*<section class="blog-takeaway"[^>]*>(?:(?!<\/?section\b)[\s\S])*?<ul>\s*<\/ul>(?:(?!<\/?section\b)[\s\S])*?<\/section>[ \t]*\r?\n?/g, '')
+        .replace(/[ \t]*<ul>\s*<\/ul>[ \t]*\r?\n?/g, '');
+    }
+
+    if (writeIfChanged(file, html, changed)) {
+      warnings.push(
+        `${rel}: הוסרו אזכורים של סקירות שנמחקו (${[...new Set(removed)].join(', ')}) — לבדוק שהטקסט עדיין קריא`
+      );
+    }
+  }
+}
+
 function main() {
+  const changed = [];
+  pruneDeadReviewLinks(changed);
+
   const posts = scanPosts();
   const indexable = posts.filter((p) => !p.noindex);
 
@@ -1005,8 +1081,6 @@ function main() {
 
   const plan = planTargets(posts, byBucket, indexable);
   const { plan: guidePlan, inbound: guideInbound } = planGuides(posts);
-
-  const changed = [];
 
   // --- סקירות
   for (const post of posts) {
