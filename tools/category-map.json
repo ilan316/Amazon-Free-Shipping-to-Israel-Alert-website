@@ -92,7 +92,11 @@
   "leaves": {
     "Webcams": "photo",
     "Handheld Gimbals & Stabilizers": "photo",
-    "Battery Chargers": "auto"
+    "Battery Chargers": "auto",
+    "Catadioptric": "photo",
+    "Refractors": "photo",
+    "Reflectors": "photo",
+    "Telescopes": "photo"
   },
 
   "overrides": {

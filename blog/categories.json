@@ -79,6 +79,7 @@
         "reolink-rlc-1240a-camera-amazon-israel",
         "reolink-rlc-811a-poe-camera-amazon-israel",
         "reolink-rln8-410-nvr-amazon-israel",
+        "svbony-mk127-telescope-amazon-israel",
         "ulanzi-tt31-tripod-monopod-amazon-israel"
       ]
     },
@@ -221,7 +222,6 @@
         "reef-oasis-adapt-sandal-amazon-israel",
         "resistance-bands-pull-up-set-amazon-israel",
         "speedo-vanquisher-2-goggles-amazon-israel",
-        "svbony-mk127-telescope-amazon-israel",
         "tommy-hilfiger-10pk-crew-socks-amazon-israel",
         "tommy-hilfiger-10pk-dress-socks-amazon-israel",
         "tommy-hilfiger-12pack-no-show-socks-amazon-israel",
@@ -293,9 +293,9 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 66,
+    "hacharot-amazon-israel": 65,
+    "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
-    "mekhs-umaam-amazon-israel": 49,
     "mutzarim-asurim-yevu-israel": 33,
     "10-tipim-lehisakhon-bamazon-israel": 33,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 32,
