@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 202,
-    "indexable": 202,
-    "noindex": 0,
-    "cardsInHub": 202
+    "reviews": 205,
+    "indexable": 204,
+    "noindex": 1,
+    "cardsInHub": 204
   },
   "buckets": [
     {
@@ -206,6 +206,7 @@
         "lovevook-laptop-backpack-tumbler-amazon-israel",
         "molten-bg4500-basketball-amazon-israel",
         "nautica-boxer-briefs-4pack-amazon-israel",
+        "new-balance-9060-amazon-israel",
         "nssiw-swim-goggles-3-pack-amazon-israel",
         "omid-polarized-swim-goggles-amazon-israel",
         "oncai-sandals-plantar-fasciitis-amazon-israel",
@@ -220,6 +221,7 @@
         "reef-oasis-adapt-sandal-amazon-israel",
         "resistance-bands-pull-up-set-amazon-israel",
         "speedo-vanquisher-2-goggles-amazon-israel",
+        "svbony-mk127-telescope-amazon-israel",
         "tommy-hilfiger-10pk-crew-socks-amazon-israel",
         "tommy-hilfiger-10pk-dress-socks-amazon-israel",
         "tommy-hilfiger-12pack-no-show-socks-amazon-israel",
@@ -274,6 +276,7 @@
       "label": "משחקים וצעצועים",
       "posts": [
         "bottleboom-stem-13in1-solar-robot-amazon-israel",
+        "lego-architecture-paris-21064-amazon-israel",
         "red-dragon-inn-tales-coop-board-game-amazon-israel"
       ]
     },
@@ -288,25 +291,27 @@
       ]
     }
   ],
-  "noindexDrafts": [],
+  "noindexDrafts": [
+    "new-balance-9060-amazon-israel"
+  ],
   "guideInbound": {
-    "hacharot-amazon-israel": 63,
+    "hacharot-amazon-israel": 66,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
     "mekhs-umaam-amazon-israel": 49,
+    "mutzarim-asurim-yevu-israel": 33,
+    "10-tipim-lehisakhon-bamazon-israel": 33,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 32,
     "amazon-prime-mishloach-israel": 32,
+    "madrikh-kahniot-amazon-israel-2026": 32,
     "black-friday-prime-day-israel": 32,
     "bikorot-mezuyafot-amazon": 32,
-    "mutzarim-asurim-yevu-israel": 32,
-    "10-tipim-lehisakhon-bamazon-israel": 32,
     "amazon-vs-ebay-israel": 32,
     "amazon-vs-aliexpress-israel": 32,
     "maakav-mishlochim-amazon-israel": 32,
     "akhrayut-amazon-israel": 32,
-    "madrikh-kahniot-amazon-israel-2026": 31,
-    "mocher-amin-amazon-israel": 31,
-    "prime-video-israel": 31,
-    "meeize-amazon-lehazmin-israel": 31
+    "mocher-amin-amazon-israel": 32,
+    "prime-video-israel": 32,
+    "meeize-amazon-lehazmin-israel": 32
   },
   "picks": {
     "guides": 17,
@@ -419,7 +424,9 @@
       "wiim-vibelink-amp-amazon-israel": 1
     }
   },
-  "missingFromHub": [],
+  "missingFromHub": [
+    "new-balance-9060-amazon-israel"
+  ],
   "keywordFallbacks": [
     {
       "slug": "boba-bliss-baby-wrap-carrier-amazon-israel",
@@ -432,6 +439,12 @@
       "emoji": "🫒",
       "keyword": "שמן זית",
       "bucket": "kitchen"
+    },
+    {
+      "slug": "lego-architecture-paris-21064-amazon-israel",
+      "emoji": "🧱",
+      "keyword": "lego",
+      "bucket": "games"
     },
     {
       "slug": "oncai-sandals-plantar-fasciitis-amazon-israel",
@@ -470,5 +483,9 @@
       "bucket": "fashion"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "blog/lego-architecture-paris-21064-amazon-israel.html: הוסרו אזכורים של סקירות שנמחקו (mishloach-hinam-amazon-israel) — לבדוק שהטקסט עדיין קריא",
+    "blog/new-balance-9060-amazon-israel.html: הוסרו אזכורים של סקירות שנמחקו (mishloach-hinam-amazon-israel) — לבדוק שהטקסט עדיין קריא",
+    "blog/svbony-mk127-telescope-amazon-israel.html: הוסרו אזכורים של סקירות שנמחקו (mishloach-hinam-amazon-israel) — לבדוק שהטקסט עדיין קריא"
+  ]
 }
