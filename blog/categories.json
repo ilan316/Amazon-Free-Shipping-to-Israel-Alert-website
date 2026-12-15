@@ -2,9 +2,9 @@
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
     "reviews": 205,
-    "indexable": 204,
-    "noindex": 1,
-    "cardsInHub": 204
+    "indexable": 205,
+    "noindex": 0,
+    "cardsInHub": 205
   },
   "buckets": [
     {
@@ -291,9 +291,7 @@
       ]
     }
   ],
-  "noindexDrafts": [
-    "new-balance-9060-amazon-israel"
-  ],
+  "noindexDrafts": [],
   "guideInbound": {
     "hacharot-amazon-israel": 66,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
@@ -424,9 +422,7 @@
       "wiim-vibelink-amp-amazon-israel": 1
     }
   },
-  "missingFromHub": [
-    "new-balance-9060-amazon-israel"
-  ],
+  "missingFromHub": [],
   "keywordFallbacks": [
     {
       "slug": "boba-bliss-baby-wrap-carrier-amazon-israel",
@@ -483,9 +479,5 @@
       "bucket": "fashion"
     }
   ],
-  "warnings": [
-    "blog/lego-architecture-paris-21064-amazon-israel.html: הוסרו אזכורים של סקירות שנמחקו (mishloach-hinam-amazon-israel) — לבדוק שהטקסט עדיין קריא",
-    "blog/new-balance-9060-amazon-israel.html: הוסרו אזכורים של סקירות שנמחקו (mishloach-hinam-amazon-israel) — לבדוק שהטקסט עדיין קריא",
-    "blog/svbony-mk127-telescope-amazon-israel.html: הוסרו אזכורים של סקירות שנמחקו (mishloach-hinam-amazon-israel) — לבדוק שהטקסט עדיין קריא"
-  ]
+  "warnings": []
 }
