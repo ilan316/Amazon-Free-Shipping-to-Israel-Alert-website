@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 229,
-    "indexable": 229,
+    "reviews": 230,
+    "indexable": 230,
     "noindex": 0,
-    "cardsInHub": 229
+    "cardsInHub": 230
   },
   "buckets": [
     {
@@ -225,6 +225,7 @@
         "new-balance-9060-amazon-israel",
         "new-balance-9060-sneakers-amazon-israel",
         "new-balance-bbw550si-amazon-israel",
+        "new-balance-rc42-sneakers-amazon-israel",
         "nssiw-swim-goggles-3-pack-amazon-israel",
         "omid-polarized-swim-goggles-amazon-israel",
         "oncai-sandals-plantar-fasciitis-amazon-israel",
@@ -317,22 +318,22 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 85,
+    "hacharot-amazon-israel": 86,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
+    "mutzarim-asurim-yevu-israel": 37,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 36,
     "amazon-prime-mishloach-israel": 36,
     "madrikh-kahniot-amazon-israel-2026": 36,
     "black-friday-prime-day-israel": 36,
     "bikorot-mezuyafot-amazon": 36,
-    "mutzarim-asurim-yevu-israel": 36,
     "10-tipim-lehisakhon-bamazon-israel": 36,
     "amazon-vs-ebay-israel": 36,
     "amazon-vs-aliexpress-israel": 36,
     "maakav-mishlochim-amazon-israel": 36,
     "akhrayut-amazon-israel": 36,
+    "mocher-amin-amazon-israel": 36,
     "meeize-amazon-lehazmin-israel": 36,
-    "mocher-amin-amazon-israel": 35,
     "prime-video-israel": 35
   },
   "picks": {
