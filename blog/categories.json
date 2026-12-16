@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 216,
-    "indexable": 216,
+    "reviews": 217,
+    "indexable": 217,
     "noindex": 0,
-    "cardsInHub": 216
+    "cardsInHub": 217
   },
   "buckets": [
     {
@@ -202,6 +202,7 @@
         "joynee-mens-crew-work-socks-amazon-israel",
         "lacoste-l6008s-sunglasses-amazon-israel",
         "lee-mens-underwear-7-pack-boxer-briefs-amazon-israel",
+        "levis-318-wide-leg-jeans-amazon-israel",
         "levis-505-jeans-amazon-israel",
         "lovevook-40l-travel-backpack-amazon-israel",
         "lovevook-laptop-backpack-amazon-israel",
@@ -304,7 +305,7 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 73,
+    "hacharot-amazon-israel": 74,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
     "mutzarim-asurim-yevu-israel": 35,
@@ -318,9 +319,9 @@
     "amazon-vs-aliexpress-israel": 34,
     "maakav-mishlochim-amazon-israel": 34,
     "akhrayut-amazon-israel": 34,
-    "meeize-amazon-lehazmin-israel": 34,
-    "mocher-amin-amazon-israel": 33,
-    "prime-video-israel": 33
+    "mocher-amin-amazon-israel": 34,
+    "prime-video-israel": 34,
+    "meeize-amazon-lehazmin-israel": 34
   },
   "picks": {
     "guides": 17,
