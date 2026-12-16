@@ -183,7 +183,7 @@
     },
     {
       "id": "fashion",
-      "label": "אופנה, ספורט וטיולים",
+      "label": "אופנה והנעלה",
       "posts": [
         "arssm-oversized-tshirts-3pack-amazon-israel",
         "calvin-klein-12pack-no-show-socks-amazon-israel",
@@ -195,13 +195,11 @@
         "calvin-klein-womens-12pack-socks-amazon-israel",
         "calvin-klein-womens-quarter-socks-12pack-amazon-israel",
         "cole-haan-zerogrand-stitchlite-oxford-amazon-israel",
-        "deesoo-20x52-binoculars-amazon-israel",
         "dr-martens-1461-slip-resistant-amazon-israel",
         "dr-martens-2976-chelsea-boots-amazon-israel",
         "dr-martens-8065-mary-jane-amazon-israel",
         "dr-martens-939-ben-boots-amazon-israel",
         "dr-martens-939-chukka-boot-amazon-israel",
-        "fabric-resistance-bands-3pack-amazon-israel",
         "hanes-ultimate-undershirt-4pack-amazon-israel",
         "horus-x-blue-light-glasses-amazon-israel",
         "jmierr-corduroy-shorts-amazon-israel",
@@ -210,10 +208,6 @@
         "lee-mens-underwear-7-pack-boxer-briefs-amazon-israel",
         "levis-318-wide-leg-jeans-amazon-israel",
         "levis-505-jeans-amazon-israel",
-        "lovevook-40l-travel-backpack-amazon-israel",
-        "lovevook-laptop-backpack-amazon-israel",
-        "lovevook-laptop-backpack-tumbler-amazon-israel",
-        "molten-bg4500-basketball-amazon-israel",
         "nautica-boxer-briefs-4pack-amazon-israel",
         "new-balance-080-court-sneaker-amazon-israel",
         "new-balance-1080v15-running-shoe-amazon-israel",
@@ -237,21 +231,14 @@
         "new-balance-bb80-womens-sneaker-amazon-israel",
         "new-balance-bbw550si-amazon-israel",
         "new-balance-rc42-sneakers-amazon-israel",
-        "nssiw-swim-goggles-3-pack-amazon-israel",
-        "omid-polarized-swim-goggles-amazon-israel",
         "oncai-sandals-plantar-fasciitis-amazon-israel",
         "physix-compression-socks-amazon-israel",
         "pink-miracle-shoe-cleaner-kit-amazon-israel",
         "project-cloud-heritage-leather-sandals-amazon-israel",
         "project-cloud-venita-sandals-amazon-israel",
-        "rdx-mma-shorts-t15b-amazon-israel",
-        "rdx-rash-guard-bjj-amazon-israel",
-        "rdx-shin-guards-muay-thai-amazon-israel",
         "reebok-shadoray-mens-shoes-amazon-israel",
         "reef-oasis-adapt-sandal-amazon-israel",
-        "resistance-bands-pull-up-set-amazon-israel",
         "rockport-m7100-prowalker-amazon-israel",
-        "speedo-vanquisher-2-goggles-amazon-israel",
         "tommy-hilfiger-10pk-crew-socks-amazon-israel",
         "tommy-hilfiger-10pk-dress-socks-amazon-israel",
         "tommy-hilfiger-12pack-no-show-socks-amazon-israel",
@@ -261,11 +248,36 @@
         "tommy-hilfiger-womens-12pack-no-show-socks-amazon-israel",
         "under-armour-assert-11-running-shoes-amazon-israel",
         "under-armour-matchplay-polo-black-amazon-israel",
+        "zity-flannel-hoodie-shirt-amazon-israel"
+      ]
+    },
+    {
+      "id": "sport",
+      "label": "ספורט וכושר",
+      "posts": [
+        "fabric-resistance-bands-3pack-amazon-israel",
+        "molten-bg4500-basketball-amazon-israel",
+        "nssiw-swim-goggles-3-pack-amazon-israel",
+        "omid-polarized-swim-goggles-amazon-israel",
+        "rdx-mma-shorts-t15b-amazon-israel",
+        "rdx-rash-guard-bjj-amazon-israel",
+        "rdx-shin-guards-muay-thai-amazon-israel",
+        "resistance-bands-pull-up-set-amazon-israel",
+        "speedo-vanquisher-2-goggles-amazon-israel",
         "zionor-g1-air-swim-goggles-amazon-israel",
         "zionor-g1-polarized-swim-goggles-amazon-israel",
         "zionor-g1-se-swim-goggles-amazon-israel",
-        "zionor-g1mini-kids-swim-goggles-amazon-israel",
-        "zity-flannel-hoodie-shirt-amazon-israel"
+        "zionor-g1mini-kids-swim-goggles-amazon-israel"
+      ]
+    },
+    {
+      "id": "outdoor",
+      "label": "תיקים וטיולים",
+      "posts": [
+        "deesoo-20x52-binoculars-amazon-israel",
+        "lovevook-40l-travel-backpack-amazon-israel",
+        "lovevook-laptop-backpack-amazon-israel",
+        "lovevook-laptop-backpack-tumbler-amazon-israel"
       ]
     },
     {
@@ -324,9 +336,9 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 96,
+    "hacharot-amazon-israel": 92,
+    "eich-ladaat-mishloach-hinam-amazon-israel": 54,
     "mekhs-umaam-amazon-israel": 50,
-    "eich-ladaat-mishloach-hinam-amazon-israel": 50,
     "amazon-prime-mishloach-israel": 37,
     "black-friday-prime-day-israel": 37,
     "bikorot-mezuyafot-amazon": 37,
@@ -480,12 +492,6 @@
       "bucket": "games"
     },
     {
-      "slug": "oncai-sandals-plantar-fasciitis-amazon-israel",
-      "emoji": "🩴",
-      "keyword": "sandal",
-      "bucket": "fashion"
-    },
-    {
       "slug": "pink-miracle-shoe-cleaner-kit-amazon-israel",
       "emoji": "🧼",
       "keyword": "נעל",
@@ -501,12 +507,6 @@
       "slug": "under-armour-matchplay-polo-black-amazon-israel",
       "emoji": "⛳",
       "keyword": "חולצ",
-      "bucket": "fashion"
-    },
-    {
-      "slug": "zionor-g1-air-swim-goggles-amazon-israel",
-      "emoji": "🥽",
-      "keyword": "משקפי שחיי",
       "bucket": "fashion"
     }
   ],

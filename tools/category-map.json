@@ -19,7 +19,9 @@
     { "id": "kitchen",   "label": "בית ומטבח",             "emoji": "🍳" },
     { "id": "sleep",     "label": "שינה ומזרנים",          "emoji": "🛏️" },
     { "id": "grooming",  "label": "טיפוח ובריאות",         "emoji": "🪒" },
-    { "id": "fashion",   "label": "אופנה, ספורט וטיולים",  "emoji": "👕" },
+    { "id": "fashion",   "label": "אופנה והנעלה",          "emoji": "👕" },
+    { "id": "sport",     "label": "ספורט וכושר",           "emoji": "🏀" },
+    { "id": "outdoor",   "label": "תיקים וטיולים",         "emoji": "🎒" },
     { "id": "auto",      "label": "רכב וכלי עבודה",        "emoji": "🚗" },
     { "id": "kids",      "label": "ילדים ותינוקות",        "emoji": "🍼" },
     { "id": "games",     "label": "משחקים וצעצועים",       "emoji": "🎲" },
@@ -49,10 +51,12 @@
     "🪒": "grooming", "🧔": "grooming", "🧴": "grooming", "🦷": "grooming",
     "🪥": "grooming", "😁": "grooming", "💆": "grooming", "💅": "grooming", "🛁": "grooming",
 
-    "🧦": "fashion", "👕": "fashion", "👖": "fashion", "👟": "fashion", "👡": "fashion",
-    "🎒": "fashion", "🧳": "fashion", "🏊": "fashion", "🥊": "fashion", "🥋": "fashion", "🏀": "fashion",
-    "🏋️": "fashion", "🏖️": "fashion", "🧥": "fashion", "🕶️": "fashion", "👓": "fashion",
-    "🏕️": "fashion", "🔭": "fashion", "👢": "fashion", "👠": "fashion", "👞": "fashion", "🥾": "fashion",
+    "🧦": "fashion", "👕": "fashion", "👖": "fashion", "👟": "fashion", "👡": "fashion", "🩴": "fashion",
+    "🧥": "fashion", "🕶️": "fashion", "👓": "fashion", "👢": "fashion", "👠": "fashion", "👞": "fashion",
+
+    "🏊": "sport", "🥽": "sport", "🥊": "sport", "🥋": "sport", "🏀": "sport", "🏋️": "sport",
+
+    "🎒": "outdoor", "🧳": "outdoor", "🏖️": "outdoor", "🏕️": "outdoor", "🔭": "outdoor", "🥾": "outdoor",
 
     "🚗": "auto", "🔧": "auto", "🚲": "auto", "🚴": "auto", "🔨": "auto", "🛠️": "auto",
 
@@ -79,7 +83,9 @@
 
     { "bucket": "grooming", "match": ["גילוח", "shaver", "מכונת תספורת", "trimmer", "זקן", "beard", "דיאודורנט", "deodorant", "שיניים", "toothbrush", "sonicare", "flosser", "שמפו", "shampoo", "קרם", "serum", "exfoliant", "braun-series", "oneblade", "norelco", "medicube", "skincare", "טיפוח"] },
 
-    { "bucket": "fashion",  "match": ["מכנס", "shorts", "חולצ", "tshirt", "t-shirt", "polo", "גרב", "socks", "נעל", "sneaker", "סנדל", "sandal", "תרמיל", "backpack", "תיק ספורט", "duffel", "מזווד", "luggage", "משקפי שחיי", "goggles", "bjj", "mma", "rash-guard", "כדור סל", "basketball", "רצועות התנגדות", "resistance-band", "שקיות ואקום", "vacuum-storage", "שק אטים", "dry-bag"] },
+    { "bucket": "sport",    "match": ["משקפי שחיי", "goggles", "bjj", "mma", "rash-guard", "כדור סל", "basketball", "רצועות התנגדות", "resistance-band"] },
+    { "bucket": "outdoor",  "match": ["תרמיל", "backpack", "תיק ספורט", "duffel", "מזווד", "luggage", "שקיות ואקום", "vacuum-storage", "שק אטים", "dry-bag", "משקפת", "binocular"] },
+    { "bucket": "fashion",  "match": ["מכנס", "shorts", "חולצ", "tshirt", "t-shirt", "polo", "גרב", "socks", "נעל", "sneaker", "סנדל", "sandal"] },
 
     { "bucket": "auto",     "match": ["לרכב", "car-", "-car-", "צמיג", "tire", "inflator", "משאבת", "pump", "מברג", "screwdriver", "מקדח", "drill", "מפתח מומנט", "wrench", "ceramic-coating", "graphene", "ערכת כלים", "toolkit", "אופניים", "-bike-", "carplay", "סוככת שמש", "sun-shade", "מטען סוללות", "battery-charger", "rotary-tool", "שואב אבק", "vacuum", "ערכת ברגים", "nut-driver", "כלי עבודה", "pliers"] },
 
@@ -140,6 +146,8 @@
       "sleep":     "eich-ladaat-mishloach-hinam-amazon-israel",
       "auto":      "eich-ladaat-mishloach-hinam-amazon-israel",
       "fashion":   "hacharot-amazon-israel",
+      "sport":     "hacharot-amazon-israel",
+      "outdoor":   "eich-ladaat-mishloach-hinam-amazon-israel",
       "kids":      "hacharot-amazon-israel",
       "games":     "hacharot-amazon-israel",
       "crafts":    "hamutzarim-hakhi-kedaim-laknot-bamazon-israel",
