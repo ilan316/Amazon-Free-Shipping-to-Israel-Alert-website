@@ -2,9 +2,9 @@
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
     "reviews": 206,
-    "indexable": 205,
-    "noindex": 1,
-    "cardsInHub": 205
+    "indexable": 206,
+    "noindex": 0,
+    "cardsInHub": 206
   },
   "buckets": [
     {
@@ -292,9 +292,7 @@
       ]
     }
   ],
-  "noindexDrafts": [
-    "new-balance-530-silver-rosewood-amazon-israel"
-  ],
+  "noindexDrafts": [],
   "guideInbound": {
     "hacharot-amazon-israel": 66,
     "mekhs-umaam-amazon-israel": 50,
@@ -425,9 +423,7 @@
       "wiim-vibelink-amp-amazon-israel": 1
     }
   },
-  "missingFromHub": [
-    "new-balance-530-silver-rosewood-amazon-israel"
-  ],
+  "missingFromHub": [],
   "keywordFallbacks": [
     {
       "slug": "boba-bliss-baby-wrap-carrier-amazon-israel",
