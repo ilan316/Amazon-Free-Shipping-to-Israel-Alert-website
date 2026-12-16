@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 219,
-    "indexable": 219,
+    "reviews": 220,
+    "indexable": 220,
     "noindex": 0,
-    "cardsInHub": 219
+    "cardsInHub": 220
   },
   "buckets": [
     {
@@ -212,6 +212,7 @@
         "new-balance-1080v15-amazon-israel",
         "new-balance-1080v15-running-shoe-amazon-israel",
         "new-balance-2002r-sneakers-amazon-israel",
+        "new-balance-204l-sneakers-amazon-israel",
         "new-balance-471-sneaker-amazon-israel",
         "new-balance-530-silver-rosewood-amazon-israel",
         "new-balance-680v8-running-shoe-amazon-israel",
@@ -307,19 +308,19 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 75,
+    "hacharot-amazon-israel": 76,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
     "amazon-prime-mishloach-israel": 35,
+    "black-friday-prime-day-israel": 35,
     "bikorot-mezuyafot-amazon": 35,
     "mutzarim-asurim-yevu-israel": 35,
     "10-tipim-lehisakhon-bamazon-israel": 35,
+    "amazon-vs-ebay-israel": 35,
     "amazon-vs-aliexpress-israel": 35,
     "akhrayut-amazon-israel": 35,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 34,
     "madrikh-kahniot-amazon-israel-2026": 34,
-    "black-friday-prime-day-israel": 34,
-    "amazon-vs-ebay-israel": 34,
     "maakav-mishlochim-amazon-israel": 34,
     "mocher-amin-amazon-israel": 34,
     "prime-video-israel": 34,
