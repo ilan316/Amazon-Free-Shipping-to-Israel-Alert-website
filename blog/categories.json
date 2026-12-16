@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 215,
-    "indexable": 215,
+    "reviews": 216,
+    "indexable": 216,
     "noindex": 0,
-    "cardsInHub": 215
+    "cardsInHub": 216
   },
   "buckets": [
     {
@@ -202,6 +202,7 @@
         "joynee-mens-crew-work-socks-amazon-israel",
         "lacoste-l6008s-sunglasses-amazon-israel",
         "lee-mens-underwear-7-pack-boxer-briefs-amazon-israel",
+        "levis-505-jeans-amazon-israel",
         "lovevook-40l-travel-backpack-amazon-israel",
         "lovevook-laptop-backpack-amazon-israel",
         "lovevook-laptop-backpack-tumbler-amazon-israel",
@@ -303,23 +304,23 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 72,
+    "hacharot-amazon-israel": 73,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
+    "mutzarim-asurim-yevu-israel": 35,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 34,
     "amazon-prime-mishloach-israel": 34,
     "madrikh-kahniot-amazon-israel-2026": 34,
     "black-friday-prime-day-israel": 34,
     "bikorot-mezuyafot-amazon": 34,
-    "mutzarim-asurim-yevu-israel": 34,
     "10-tipim-lehisakhon-bamazon-israel": 34,
     "amazon-vs-ebay-israel": 34,
     "amazon-vs-aliexpress-israel": 34,
     "maakav-mishlochim-amazon-israel": 34,
     "akhrayut-amazon-israel": 34,
+    "meeize-amazon-lehazmin-israel": 34,
     "mocher-amin-amazon-israel": 33,
-    "prime-video-israel": 33,
-    "meeize-amazon-lehazmin-israel": 33
+    "prime-video-israel": 33
   },
   "picks": {
     "guides": 17,
