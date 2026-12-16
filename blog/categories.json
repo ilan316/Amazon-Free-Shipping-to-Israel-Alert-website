@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 233,
-    "indexable": 232,
-    "noindex": 1,
-    "cardsInHub": 232
+    "reviews": 234,
+    "indexable": 234,
+    "noindex": 0,
+    "cardsInHub": 234
   },
   "buckets": [
     {
@@ -195,6 +195,7 @@
         "calvin-klein-womens-quarter-socks-12pack-amazon-israel",
         "cole-haan-zerogrand-stitchlite-oxford-amazon-israel",
         "deesoo-20x52-binoculars-amazon-israel",
+        "dr-martens-939-ben-boots-amazon-israel",
         "fabric-resistance-bands-3pack-amazon-israel",
         "hanes-ultimate-undershirt-4pack-amazon-israel",
         "horus-x-blue-light-glasses-amazon-israel",
@@ -319,23 +320,21 @@
       ]
     }
   ],
-  "noindexDrafts": [
-    "new-balance-880v15-women-amazon-israel"
-  ],
+  "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 89,
+    "hacharot-amazon-israel": 90,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
     "amazon-prime-mishloach-israel": 37,
+    "black-friday-prime-day-israel": 37,
     "bikorot-mezuyafot-amazon": 37,
     "mutzarim-asurim-yevu-israel": 37,
     "10-tipim-lehisakhon-bamazon-israel": 37,
+    "amazon-vs-ebay-israel": 37,
     "amazon-vs-aliexpress-israel": 37,
     "akhrayut-amazon-israel": 37,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 36,
     "madrikh-kahniot-amazon-israel-2026": 36,
-    "black-friday-prime-day-israel": 36,
-    "amazon-vs-ebay-israel": 36,
     "maakav-mishlochim-amazon-israel": 36,
     "mocher-amin-amazon-israel": 36,
     "prime-video-israel": 36,
@@ -452,15 +451,19 @@
       "wiim-vibelink-amp-amazon-israel": 1
     }
   },
-  "missingFromHub": [
-    "new-balance-880v15-women-amazon-israel"
-  ],
+  "missingFromHub": [],
   "keywordFallbacks": [
     {
       "slug": "boba-bliss-baby-wrap-carrier-amazon-israel",
       "emoji": "👶",
       "keyword": "-baby-",
       "bucket": "kids"
+    },
+    {
+      "slug": "dr-martens-939-ben-boots-amazon-israel",
+      "emoji": "👞",
+      "keyword": "נעל",
+      "bucket": "fashion"
     },
     {
       "slug": "flairosol-olivia-oil-sprayer-amazon-israel",
