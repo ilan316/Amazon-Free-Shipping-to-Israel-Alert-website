@@ -169,6 +169,7 @@
       "id": "grooming",
       "label": "טיפוח ובריאות",
       "posts": [
+        "cliganic-mosquito-repellent-bracelets-amazon-israel",
         "dr-squatch-deodorant-2pack-amazon-israel",
         "dr-squatch-invisible-glide-deodorant-amazon-israel",
         "gurunanda-whitening-trays-amazon-israel",
@@ -312,12 +313,11 @@
       ]
     },
     {
-      "id": "misc",
-      "label": "שונות",
+      "id": "crafts",
+      "label": "יצירה ואומנות",
       "posts": [
         "240-acrylic-paint-markers-set-amazon-israel",
         "artistro-100-acrylic-paint-markers-amazon-israel",
-        "cliganic-mosquito-repellent-bracelets-amazon-israel",
         "posca-paint-markers-29-set-amazon-israel"
       ]
     }
@@ -346,7 +346,7 @@
     "guides": 17,
     "perGuide": 6,
     "notIndexedKnown": 185,
-    "toNotIndexed": 98,
+    "toNotIndexed": 99,
     "covered": 102,
     "byPost": {
       "240-acrylic-paint-markers-set-amazon-israel": 1,
@@ -370,7 +370,6 @@
       "calvin-klein-womens-quarter-socks-12pack-amazon-israel": 1,
       "car-trunk-organizer-suv-amazon-israel": 1,
       "ceptics-voltage-converter-lx-c2000-amazon-israel": 1,
-      "cliganic-mosquito-repellent-bracelets-amazon-israel": 1,
       "cole-haan-zerogrand-stitchlite-oxford-amazon-israel": 1,
       "cosytree-memory-foam-pillow-queen-amazon-israel": 1,
       "cryptnox-fido2-security-key-amazon-israel": 1,
@@ -443,6 +442,7 @@
       "reolink-rlc-1240a-camera-amazon-israel": 1,
       "reolink-rlc-811a-poe-camera-amazon-israel": 1,
       "samsung-t9-portable-ssd-1tb-amazon-israel": 1,
+      "satechi-thunderbolt-5-cubedock-amazon-israel": 1,
       "tenergy-60-pack-batteries-amazon-israel": 1,
       "tonor-td510-mic-amazon-israel": 1,
       "torras-galaxy-z-fold-8-magnetic-case-amazon-israel": 1,

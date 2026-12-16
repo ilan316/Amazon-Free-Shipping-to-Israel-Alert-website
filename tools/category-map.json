@@ -23,6 +23,7 @@
     { "id": "auto",      "label": "רכב וכלי עבודה",        "emoji": "🚗" },
     { "id": "kids",      "label": "ילדים ותינוקות",        "emoji": "🍼" },
     { "id": "games",     "label": "משחקים וצעצועים",       "emoji": "🎲" },
+    { "id": "crafts",    "label": "יצירה ואומנות",         "emoji": "🎨" },
     { "id": "misc",      "label": "שונות",                 "emoji": "📦" }
   ],
 
@@ -59,7 +60,7 @@
 
     "🎲": "games", "🧩": "games", "🧸": "games", "🪀": "games", "🃏": "games", "♟️": "games", "🪁": "games", "🤖": "games",
 
-    "🎨": "misc", "🦟": "misc"
+    "🎨": "crafts", "🖌️": "crafts", "🖍️": "crafts", "✏️": "crafts", "🧵": "crafts", "🧶": "crafts", "🦟": "grooming"
   },
 
   "keywords": [
@@ -96,7 +97,9 @@
     "Catadioptric": "photo",
     "Refractors": "photo",
     "Reflectors": "photo",
-    "Telescopes": "photo"
+    "Telescopes": "photo",
+    "Pens & Markers": "crafts",
+    "Permanent Markers": "crafts"
   },
 
   "overrides": {
@@ -139,6 +142,7 @@
       "fashion":   "hacharot-amazon-israel",
       "kids":      "hacharot-amazon-israel",
       "games":     "hacharot-amazon-israel",
+      "crafts":    "hamutzarim-hakhi-kedaim-laknot-bamazon-israel",
       "misc":      "hamutzarim-hakhi-kedaim-laknot-bamazon-israel"
     }
   },
