@@ -195,7 +195,11 @@
         "calvin-klein-womens-quarter-socks-12pack-amazon-israel",
         "cole-haan-zerogrand-stitchlite-oxford-amazon-israel",
         "deesoo-20x52-binoculars-amazon-israel",
+        "dr-martens-1461-slip-resistant-amazon-israel",
+        "dr-martens-2976-chelsea-boots-amazon-israel",
+        "dr-martens-8065-mary-jane-amazon-israel",
         "dr-martens-939-ben-boots-amazon-israel",
+        "dr-martens-939-chukka-boot-amazon-israel",
         "fabric-resistance-bands-3pack-amazon-israel",
         "hanes-ultimate-undershirt-4pack-amazon-israel",
         "horus-x-blue-light-glasses-amazon-israel",
@@ -314,39 +318,35 @@
         "240-acrylic-paint-markers-set-amazon-israel",
         "artistro-100-acrylic-paint-markers-amazon-israel",
         "cliganic-mosquito-repellent-bracelets-amazon-israel",
-        "dr-martens-1461-slip-resistant-amazon-israel",
-        "dr-martens-2976-chelsea-boots-amazon-israel",
-        "dr-martens-8065-mary-jane-amazon-israel",
-        "dr-martens-939-chukka-boot-amazon-israel",
         "posca-paint-markers-29-set-amazon-israel"
       ]
     }
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 92,
+    "hacharot-amazon-israel": 96,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
-    "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 37,
     "amazon-prime-mishloach-israel": 37,
-    "madrikh-kahniot-amazon-israel-2026": 37,
     "black-friday-prime-day-israel": 37,
     "bikorot-mezuyafot-amazon": 37,
     "mutzarim-asurim-yevu-israel": 37,
     "10-tipim-lehisakhon-bamazon-israel": 37,
     "amazon-vs-ebay-israel": 37,
     "amazon-vs-aliexpress-israel": 37,
-    "maakav-mishlochim-amazon-israel": 37,
     "akhrayut-amazon-israel": 37,
-    "meeize-amazon-lehazmin-israel": 37,
+    "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 36,
+    "madrikh-kahniot-amazon-israel-2026": 36,
+    "maakav-mishlochim-amazon-israel": 36,
     "mocher-amin-amazon-israel": 36,
-    "prime-video-israel": 36
+    "prime-video-israel": 36,
+    "meeize-amazon-lehazmin-israel": 36
   },
   "picks": {
     "guides": 17,
     "perGuide": 6,
     "notIndexedKnown": 185,
-    "toNotIndexed": 96,
+    "toNotIndexed": 98,
     "covered": 102,
     "byPost": {
       "240-acrylic-paint-markers-set-amazon-israel": 1,
@@ -378,9 +378,6 @@
       "dewalt-dcv501hb-vacuum-amazon-israel": 1,
       "doace-100w-gan-travel-adapter-amazon-israel": 1,
       "dopesplay-15-6-portable-monitor-amazon-israel": 1,
-      "dr-martens-1461-slip-resistant-amazon-israel": 1,
-      "dr-martens-2976-chelsea-boots-amazon-israel": 1,
-      "dr-martens-8065-mary-jane-amazon-israel": 1,
       "elecrow-10-1-portable-monitor-amazon-israel": 1,
       "elemental-kids-water-bottle-amazon-israel": 1,
       "emeet-c960-webcam-amazon-israel": 1,
@@ -437,9 +434,12 @@
       "philips-4k-webcam-spl6418-amazon-israel": 1,
       "physix-compression-socks-amazon-israel": 1,
       "pliers-wrench-set-10pc-amazon-israel": 1,
+      "posca-paint-markers-29-set-amazon-israel": 1,
       "qi2-3in1-wireless-charger-d5-amazon-israel": 1,
       "rdx-mma-shorts-t15b-amazon-israel": 1,
       "red-dragon-inn-tales-coop-board-game-amazon-israel": 1,
+      "reebok-shadoray-mens-shoes-amazon-israel": 1,
+      "reef-oasis-adapt-sandal-amazon-israel": 1,
       "reolink-rlc-1240a-camera-amazon-israel": 1,
       "reolink-rlc-811a-poe-camera-amazon-israel": 1,
       "samsung-t9-portable-ssd-1tb-amazon-israel": 1,
@@ -460,12 +460,6 @@
       "emoji": "👶",
       "keyword": "-baby-",
       "bucket": "kids"
-    },
-    {
-      "slug": "dr-martens-939-ben-boots-amazon-israel",
-      "emoji": "👞",
-      "keyword": "נעל",
-      "bucket": "fashion"
     },
     {
       "slug": "flairosol-olivia-oil-sprayer-amazon-israel",
@@ -498,12 +492,6 @@
       "bucket": "fashion"
     },
     {
-      "slug": "project-cloud-heritage-leather-sandals-amazon-israel",
-      "emoji": "👞",
-      "keyword": "סנדל",
-      "bucket": "fashion"
-    },
-    {
       "slug": "tonor-td510-mic-amazon-israel",
       "emoji": "🎙️",
       "keyword": "מיקרופון",
@@ -522,10 +510,5 @@
       "bucket": "fashion"
     }
   ],
-  "warnings": [
-    "אימוג'י לא ממופה \"👞\" (leaf: \"Women\") — dr-martens-1461-slip-resistant-amazon-israel שויך ל-misc",
-    "אימוג'י לא ממופה \"👢\" (leaf: \"Boots\") — dr-martens-2976-chelsea-boots-amazon-israel שויך ל-misc",
-    "אימוג'י לא ממופה \"👠\" (leaf: \"Home & Kitchen Features\") — dr-martens-8065-mary-jane-amazon-israel שויך ל-misc",
-    "אימוג'י לא ממופה \"👢\" (leaf: \"Chukka\") — dr-martens-939-chukka-boot-amazon-israel שויך ל-misc"
-  ]
+  "warnings": []
 }
