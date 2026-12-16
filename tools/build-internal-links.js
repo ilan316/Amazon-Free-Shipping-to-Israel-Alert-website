@@ -36,6 +36,24 @@ const PRICES = path.join(ROOT, 'prices.html');
 const MAP_FILE = path.join(__dirname, 'category-map.json');
 const AUDIT_FILE = path.join(BLOG_DIR, 'categories.json');
 const INDEX_STATUS = path.join(__dirname, 'index-status.json');
+// Written by tools/thumb_crops.py: og:image URL → "x,y,w,h" of the product
+// inside Amazon's white canvas ("" = no crop). Missing file = no cropping.
+const THUMB_CROPS = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'thumb-crops.json'), 'utf8')); }
+  catch { return {}; }
+})();
+
+// Amazon serves a crop when `CRx,y,w,h_` is appended to the modifier chain:
+// "X._SL500_.jpg" → "X._SL500_CR21,146,458,207_.jpg" (coords measured on that
+// same URL, so they line up). Cards then show the product edge-to-edge
+// instead of a tiny shoe in a big white square.
+function thumbSrc(url) {
+  const crop = THUMB_CROPS[url];
+  if (!crop) return url;
+  const m = url.match(/^(.*\/images\/I\/[^/.]+)(?:\.(_[^/]*_))?\.(jpg|jpeg|png)$/i);
+  if (!m) return url;
+  return `${m[1]}.${m[2] || '_'}CR${crop}_.${m[3]}`;
+}
 
 const RELATED_COUNT = 4;
 const PICKS_COUNT = 6;
@@ -205,7 +223,7 @@ function relatedCard(target) {
   const b = BUCKET_BY_ID.get(target.bucket);
   return [
     `        <a class="blog-index-card" href="${target.slug}.html">`,
-    `          <img class="blog-index-card__thumb" src="${esc(target.image)}" alt="${esc(target.name)}" width="280" height="147" loading="lazy" style="object-fit:contain;background:#fff;padding:10px;" />`,
+    `          <img class="blog-index-card__thumb" src="${esc(thumbSrc(target.image))}" alt="${esc(target.name)}" width="280" height="147" loading="lazy" style="object-fit:contain;background:#fff;padding:10px;" />`,
     `          <div class="blog-card-body" style="padding:20px;">`,
     `            <div class="blog-index-card__cat">${b.emoji} ${esc(b.label)}</div>`,
     `            <h3 class="blog-index-card__title">${esc(target.name)}</h3>`,

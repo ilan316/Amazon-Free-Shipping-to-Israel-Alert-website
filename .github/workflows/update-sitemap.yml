@@ -8,6 +8,7 @@ on:
       - 'blog/**.html'
       - 'tools/category-map.json'
       - 'tools/build-internal-links.js'
+      - 'tools/thumb_crops.py'
   # מריץ פעם בחודש (00:05 ב-1 לחודש, UTC) כדי שה-eyebrow ב-blog/index.html
   # ("עדכון <חודש> <שנה>") יתעדכן גם בחודש בלי פוסט/פרסום חדש.
   schedule:
@@ -34,6 +35,10 @@ jobs:
           # הקבצים היו מקבלים את תאריך הריצה — בדיוק הבאג שתוקן.
           fetch-depth: 0
 
+      # thumb_crops.py מודד את השוליים הלבנים בתמונות אמזון (חיתוך כרטיסי "מוצרים דומים")
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow || true
+
       - name: Rebuild internal links and sitemap
         run: |
           git config user.name "github-actions[bot]"
@@ -49,6 +54,7 @@ jobs:
             # מצלמים את המצב הקודם לפני הבנייה — משמש בשלב ההתראה כדי לשלוח
             # רק אזהרות *חדשות* ולא לספם על אותו פוסט בכל ריצה.
             cp blog/categories.json "$RUNNER_TEMP/prev-categories.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/prev-categories.json"
+            python3 tools/thumb_crops.py
             node tools/build-internal-links.js
             node generate-sitemap.js
             git add -A
