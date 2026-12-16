@@ -1,9 +1,9 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 232,
+    "reviews": 233,
     "indexable": 232,
-    "noindex": 0,
+    "noindex": 1,
     "cardsInHub": 232
   },
   "buckets": [
@@ -224,6 +224,7 @@
         "new-balance-680v8-running-shoe-amazon-israel",
         "new-balance-740-sneakers-amazon-israel",
         "new-balance-80-sneaker-women-amazon-israel",
+        "new-balance-880v15-women-amazon-israel",
         "new-balance-9060-amazon-israel",
         "new-balance-9060-sneakers-amazon-israel",
         "new-balance-bbw550si-amazon-israel",
@@ -318,21 +319,23 @@
       ]
     }
   ],
-  "noindexDrafts": [],
+  "noindexDrafts": [
+    "new-balance-880v15-women-amazon-israel"
+  ],
   "guideInbound": {
-    "hacharot-amazon-israel": 88,
+    "hacharot-amazon-israel": 89,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
+    "amazon-prime-mishloach-israel": 37,
     "bikorot-mezuyafot-amazon": 37,
     "mutzarim-asurim-yevu-israel": 37,
     "10-tipim-lehisakhon-bamazon-israel": 37,
+    "amazon-vs-aliexpress-israel": 37,
     "akhrayut-amazon-israel": 37,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 36,
-    "amazon-prime-mishloach-israel": 36,
     "madrikh-kahniot-amazon-israel-2026": 36,
     "black-friday-prime-day-israel": 36,
     "amazon-vs-ebay-israel": 36,
-    "amazon-vs-aliexpress-israel": 36,
     "maakav-mishlochim-amazon-israel": 36,
     "mocher-amin-amazon-israel": 36,
     "prime-video-israel": 36,
@@ -449,7 +452,9 @@
       "wiim-vibelink-amp-amazon-israel": 1
     }
   },
-  "missingFromHub": [],
+  "missingFromHub": [
+    "new-balance-880v15-women-amazon-israel"
+  ],
   "keywordFallbacks": [
     {
       "slug": "boba-bliss-baby-wrap-carrier-amazon-israel",
