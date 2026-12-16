@@ -1,9 +1,9 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 205,
+    "reviews": 206,
     "indexable": 205,
-    "noindex": 0,
+    "noindex": 1,
     "cardsInHub": 205
   },
   "buckets": [
@@ -207,6 +207,7 @@
         "lovevook-laptop-backpack-tumbler-amazon-israel",
         "molten-bg4500-basketball-amazon-israel",
         "nautica-boxer-briefs-4pack-amazon-israel",
+        "new-balance-530-silver-rosewood-amazon-israel",
         "new-balance-9060-amazon-israel",
         "nssiw-swim-goggles-3-pack-amazon-israel",
         "omid-polarized-swim-goggles-amazon-israel",
@@ -291,22 +292,24 @@
       ]
     }
   ],
-  "noindexDrafts": [],
+  "noindexDrafts": [
+    "new-balance-530-silver-rosewood-amazon-israel"
+  ],
   "guideInbound": {
-    "hacharot-amazon-israel": 65,
+    "hacharot-amazon-israel": 66,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
+    "bikorot-mezuyafot-amazon": 33,
     "mutzarim-asurim-yevu-israel": 33,
     "10-tipim-lehisakhon-bamazon-israel": 33,
+    "akhrayut-amazon-israel": 33,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 32,
     "amazon-prime-mishloach-israel": 32,
     "madrikh-kahniot-amazon-israel-2026": 32,
     "black-friday-prime-day-israel": 32,
-    "bikorot-mezuyafot-amazon": 32,
     "amazon-vs-ebay-israel": 32,
     "amazon-vs-aliexpress-israel": 32,
     "maakav-mishlochim-amazon-israel": 32,
-    "akhrayut-amazon-israel": 32,
     "mocher-amin-amazon-israel": 32,
     "prime-video-israel": 32,
     "meeize-amazon-lehazmin-israel": 32
@@ -422,7 +425,9 @@
       "wiim-vibelink-amp-amazon-israel": 1
     }
   },
-  "missingFromHub": [],
+  "missingFromHub": [
+    "new-balance-530-silver-rosewood-amazon-israel"
+  ],
   "keywordFallbacks": [
     {
       "slug": "boba-bliss-baby-wrap-carrier-amazon-israel",
