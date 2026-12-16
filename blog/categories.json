@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 218,
-    "indexable": 218,
+    "reviews": 219,
+    "indexable": 219,
     "noindex": 0,
-    "cardsInHub": 218
+    "cardsInHub": 219
   },
   "buckets": [
     {
@@ -299,6 +299,7 @@
         "cliganic-mosquito-repellent-bracelets-amazon-israel",
         "dr-martens-1460-nappa-boot-amazon-israel",
         "dr-martens-1461-slip-resistant-amazon-israel",
+        "dr-martens-8065-mary-jane-amazon-israel",
         "dr-martens-939-chukka-boot-amazon-israel",
         "posca-paint-markers-29-set-amazon-israel"
       ]
@@ -309,17 +310,17 @@
     "hacharot-amazon-israel": 75,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
+    "amazon-prime-mishloach-israel": 35,
     "bikorot-mezuyafot-amazon": 35,
     "mutzarim-asurim-yevu-israel": 35,
     "10-tipim-lehisakhon-bamazon-israel": 35,
+    "amazon-vs-aliexpress-israel": 35,
+    "akhrayut-amazon-israel": 35,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 34,
-    "amazon-prime-mishloach-israel": 34,
     "madrikh-kahniot-amazon-israel-2026": 34,
     "black-friday-prime-day-israel": 34,
     "amazon-vs-ebay-israel": 34,
-    "amazon-vs-aliexpress-israel": 34,
     "maakav-mishlochim-amazon-israel": 34,
-    "akhrayut-amazon-israel": 34,
     "mocher-amin-amazon-israel": 34,
     "prime-video-israel": 34,
     "meeize-amazon-lehazmin-israel": 34
@@ -362,7 +363,7 @@
       "dopesplay-15-6-portable-monitor-amazon-israel": 1,
       "dr-martens-1460-nappa-boot-amazon-israel": 1,
       "dr-martens-1461-slip-resistant-amazon-israel": 1,
-      "dr-martens-939-chukka-boot-amazon-israel": 1,
+      "dr-martens-8065-mary-jane-amazon-israel": 1,
       "elecrow-10-1-portable-monitor-amazon-israel": 1,
       "elemental-kids-water-bottle-amazon-israel": 1,
       "emeet-c960-webcam-amazon-israel": 1,
@@ -495,6 +496,7 @@
   "warnings": [
     "אימוג'י לא ממופה \"👢\" (leaf: \"Ankle & Bootie\") — dr-martens-1460-nappa-boot-amazon-israel שויך ל-misc",
     "אימוג'י לא ממופה \"👞\" (leaf: \"Women\") — dr-martens-1461-slip-resistant-amazon-israel שויך ל-misc",
+    "אימוג'י לא ממופה \"👠\" (leaf: \"Home & Kitchen Features\") — dr-martens-8065-mary-jane-amazon-israel שויך ל-misc",
     "אימוג'י לא ממופה \"👢\" (leaf: \"Chukka\") — dr-martens-939-chukka-boot-amazon-israel שויך ל-misc"
   ]
 }
