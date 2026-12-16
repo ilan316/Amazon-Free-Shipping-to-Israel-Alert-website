@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 225,
-    "indexable": 225,
+    "reviews": 226,
+    "indexable": 226,
     "noindex": 0,
-    "cardsInHub": 225
+    "cardsInHub": 226
   },
   "buckets": [
     {
@@ -292,6 +292,7 @@
       "posts": [
         "bottleboom-stem-13in1-solar-robot-amazon-israel",
         "lego-architecture-paris-21064-amazon-israel",
+        "lego-golden-retriever-puppy-11384-amazon-israel",
         "lego-technic-porsche-911-rsr-amazon-israel",
         "red-dragon-inn-tales-coop-board-game-amazon-israel"
       ]
@@ -313,19 +314,19 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 81,
+    "hacharot-amazon-israel": 82,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
+    "amazon-prime-mishloach-israel": 36,
     "bikorot-mezuyafot-amazon": 36,
     "mutzarim-asurim-yevu-israel": 36,
     "10-tipim-lehisakhon-bamazon-israel": 36,
+    "amazon-vs-aliexpress-israel": 36,
     "akhrayut-amazon-israel": 36,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 35,
-    "amazon-prime-mishloach-israel": 35,
     "madrikh-kahniot-amazon-israel-2026": 35,
     "black-friday-prime-day-israel": 35,
     "amazon-vs-ebay-israel": 35,
-    "amazon-vs-aliexpress-israel": 35,
     "maakav-mishlochim-amazon-israel": 35,
     "mocher-amin-amazon-israel": 35,
     "prime-video-israel": 35,
@@ -460,6 +461,12 @@
       "slug": "lego-architecture-paris-21064-amazon-israel",
       "emoji": "🧱",
       "keyword": "lego",
+      "bucket": "games"
+    },
+    {
+      "slug": "lego-golden-retriever-puppy-11384-amazon-israel",
+      "emoji": "🧱",
+      "keyword": "לגו",
       "bucket": "games"
     },
     {
