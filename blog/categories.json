@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 210,
-    "indexable": 210,
+    "reviews": 211,
+    "indexable": 211,
     "noindex": 0,
-    "cardsInHub": 210
+    "cardsInHub": 211
   },
   "buckets": [
     {
@@ -208,6 +208,7 @@
         "molten-bg4500-basketball-amazon-israel",
         "nautica-boxer-briefs-4pack-amazon-israel",
         "new-balance-1080v15-amazon-israel",
+        "new-balance-1080v15-running-shoe-amazon-israel",
         "new-balance-471-sneaker-amazon-israel",
         "new-balance-530-silver-rosewood-amazon-israel",
         "new-balance-740-sneakers-amazon-israel",
@@ -298,7 +299,7 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 69,
+    "hacharot-amazon-israel": 70,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
     "mutzarim-asurim-yevu-israel": 34,
@@ -312,9 +313,9 @@
     "amazon-vs-aliexpress-israel": 33,
     "maakav-mishlochim-amazon-israel": 33,
     "akhrayut-amazon-israel": 33,
-    "meeize-amazon-lehazmin-israel": 33,
-    "mocher-amin-amazon-israel": 32,
-    "prime-video-israel": 32
+    "mocher-amin-amazon-israel": 33,
+    "prime-video-israel": 33,
+    "meeize-amazon-lehazmin-israel": 33
   },
   "picks": {
     "guides": 17,
