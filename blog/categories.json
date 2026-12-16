@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 212,
-    "indexable": 212,
+    "reviews": 213,
+    "indexable": 213,
     "noindex": 0,
-    "cardsInHub": 212
+    "cardsInHub": 213
   },
   "buckets": [
     {
@@ -292,6 +292,7 @@
         "240-acrylic-paint-markers-set-amazon-israel",
         "artistro-100-acrylic-paint-markers-amazon-israel",
         "cliganic-mosquito-repellent-bracelets-amazon-israel",
+        "dr-martens-1460-nappa-boot-amazon-israel",
         "dr-martens-1461-slip-resistant-amazon-israel",
         "dr-martens-939-chukka-boot-amazon-israel",
         "posca-paint-markers-29-set-amazon-israel"
@@ -303,16 +304,16 @@
     "hacharot-amazon-israel": 70,
     "mekhs-umaam-amazon-israel": 50,
     "eich-ladaat-mishloach-hinam-amazon-israel": 50,
+    "amazon-prime-mishloach-israel": 34,
     "bikorot-mezuyafot-amazon": 34,
     "mutzarim-asurim-yevu-israel": 34,
     "10-tipim-lehisakhon-bamazon-israel": 34,
+    "amazon-vs-ebay-israel": 34,
+    "amazon-vs-aliexpress-israel": 34,
     "akhrayut-amazon-israel": 34,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 33,
-    "amazon-prime-mishloach-israel": 33,
     "madrikh-kahniot-amazon-israel-2026": 33,
     "black-friday-prime-day-israel": 33,
-    "amazon-vs-ebay-israel": 33,
-    "amazon-vs-aliexpress-israel": 33,
     "maakav-mishlochim-amazon-israel": 33,
     "mocher-amin-amazon-israel": 33,
     "prime-video-israel": 33,
@@ -354,6 +355,7 @@
       "dewalt-dcv501hb-vacuum-amazon-israel": 1,
       "doace-100w-gan-travel-adapter-amazon-israel": 1,
       "dopesplay-15-6-portable-monitor-amazon-israel": 1,
+      "dr-martens-1460-nappa-boot-amazon-israel": 1,
       "dr-martens-1461-slip-resistant-amazon-israel": 1,
       "dr-martens-939-chukka-boot-amazon-israel": 1,
       "elecrow-10-1-portable-monitor-amazon-israel": 1,
@@ -412,7 +414,6 @@
       "philips-4k-webcam-spl6418-amazon-israel": 1,
       "physix-compression-socks-amazon-israel": 1,
       "pliers-wrench-set-10pc-amazon-israel": 1,
-      "posca-paint-markers-29-set-amazon-israel": 1,
       "qi2-3in1-wireless-charger-d5-amazon-israel": 1,
       "rdx-mma-shorts-t15b-amazon-israel": 1,
       "red-dragon-inn-tales-coop-board-game-amazon-israel": 1,
@@ -487,6 +488,7 @@
     }
   ],
   "warnings": [
+    "אימוג'י לא ממופה \"👢\" (leaf: \"Ankle & Bootie\") — dr-martens-1460-nappa-boot-amazon-israel שויך ל-misc",
     "אימוג'י לא ממופה \"👞\" (leaf: \"Women\") — dr-martens-1461-slip-resistant-amazon-israel שויך ל-misc",
     "אימוג'י לא ממופה \"👢\" (leaf: \"Chukka\") — dr-martens-939-chukka-boot-amazon-israel שויך ל-misc"
   ]
