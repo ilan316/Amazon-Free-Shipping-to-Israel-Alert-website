@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 236,
-    "indexable": 236,
+    "reviews": 238,
+    "indexable": 238,
     "noindex": 0,
-    "cardsInHub": 236
+    "cardsInHub": 238
   },
   "buckets": [
     {
@@ -228,9 +228,11 @@
         "new-balance-880v15-women-amazon-israel",
         "new-balance-9060-amazon-israel",
         "new-balance-9060-sneakers-amazon-israel",
+        "new-balance-990v6-amazon-israel",
         "new-balance-bb80-womens-sneaker-amazon-israel",
         "new-balance-bbw550si-amazon-israel",
         "new-balance-rc42-sneakers-amazon-israel",
+        "nike-vomero-18-amazon-israel",
         "oncai-sandals-plantar-fasciitis-amazon-israel",
         "physix-compression-socks-amazon-israel",
         "pink-miracle-shoe-cleaner-kit-amazon-israel",
@@ -336,23 +338,23 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 92,
+    "hacharot-amazon-israel": 94,
     "eich-ladaat-mishloach-hinam-amazon-israel": 54,
     "mekhs-umaam-amazon-israel": 50,
+    "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 37,
     "amazon-prime-mishloach-israel": 37,
+    "madrikh-kahniot-amazon-israel-2026": 37,
     "black-friday-prime-day-israel": 37,
     "bikorot-mezuyafot-amazon": 37,
     "mutzarim-asurim-yevu-israel": 37,
     "10-tipim-lehisakhon-bamazon-israel": 37,
     "amazon-vs-ebay-israel": 37,
     "amazon-vs-aliexpress-israel": 37,
+    "maakav-mishlochim-amazon-israel": 37,
     "akhrayut-amazon-israel": 37,
-    "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 36,
-    "madrikh-kahniot-amazon-israel-2026": 36,
-    "maakav-mishlochim-amazon-israel": 36,
+    "meeize-amazon-lehazmin-israel": 37,
     "mocher-amin-amazon-israel": 36,
-    "prime-video-israel": 36,
-    "meeize-amazon-lehazmin-israel": 36
+    "prime-video-israel": 36
   },
   "picks": {
     "guides": 17,
