@@ -1,10 +1,10 @@
 {
   "generatedBy": "tools/build-internal-links.js",
   "totals": {
-    "reviews": 243,
-    "indexable": 243,
+    "reviews": 245,
+    "indexable": 245,
     "noindex": 0,
-    "cardsInHub": 243
+    "cardsInHub": 245
   },
   "buckets": [
     {
@@ -187,6 +187,7 @@
       "label": "אופנה והנעלה",
       "posts": [
         "arssm-oversized-tshirts-3pack-amazon-israel",
+        "brooks-ghost-17-mens-running-shoe-amazon-israel",
         "brooks-ghost-max-3-amazon-israel",
         "calvin-klein-12pack-no-show-socks-amazon-israel",
         "calvin-klein-12pk-liner-socks-amazon-israel",
@@ -223,6 +224,7 @@
         "new-balance-550-sneakers-amazon-israel",
         "new-balance-574-core-sneaker-amazon-israel",
         "new-balance-603-sneaker-amazon-israel",
+        "new-balance-608v5-mens-amazon-israel",
         "new-balance-680v8-running-shoe-amazon-israel",
         "new-balance-740-sneakers-amazon-israel",
         "new-balance-80-sneaker-amazon-israel",
@@ -343,23 +345,23 @@
   ],
   "noindexDrafts": [],
   "guideInbound": {
-    "hacharot-amazon-israel": 98,
+    "hacharot-amazon-israel": 100,
     "eich-ladaat-mishloach-hinam-amazon-israel": 54,
     "mekhs-umaam-amazon-israel": 50,
     "hamutzarim-hakhi-kedaim-laknot-bamazon-israel": 38,
     "amazon-prime-mishloach-israel": 38,
+    "madrikh-kahniot-amazon-israel-2026": 38,
     "black-friday-prime-day-israel": 38,
     "bikorot-mezuyafot-amazon": 38,
     "mutzarim-asurim-yevu-israel": 38,
     "10-tipim-lehisakhon-bamazon-israel": 38,
     "amazon-vs-ebay-israel": 38,
     "amazon-vs-aliexpress-israel": 38,
+    "maakav-mishlochim-amazon-israel": 38,
     "akhrayut-amazon-israel": 38,
-    "madrikh-kahniot-amazon-israel-2026": 37,
-    "maakav-mishlochim-amazon-israel": 37,
-    "mocher-amin-amazon-israel": 37,
-    "prime-video-israel": 37,
-    "meeize-amazon-lehazmin-israel": 37
+    "mocher-amin-amazon-israel": 38,
+    "meeize-amazon-lehazmin-israel": 38,
+    "prime-video-israel": 37
   },
   "picks": {
     "guides": 17,
